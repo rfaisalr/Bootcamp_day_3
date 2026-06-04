@@ -20,16 +20,19 @@ function renderProjects() {
     const project = projects[i];
 
     projectsHtml += `
-    <div class="col-6 col-sm-6 col-md-4 col-lg-3">
-      <div class="card h-100 shadow-sm border-1 bg-light text-start p-2">
-        <div class="card-body p-2 d-flex flex-column justify-content-center">
-          <!-- Ukuran font judul diperkecil (h6) dan lebih rapat (mb-1) -->
-          <h6 class="card-title fw-bold text-dark mb-1 text-truncate">${project.name}</h6>
-          <!-- Ukuran font deskripsi diperkecil (small) -->
-          <p class="card-text text-muted small mb-0">${project.description}</p>
-        </div>
+    <div class="col">
+  <div class="card h-100 shadow-sm border-0 bg-white text-start p-2">
+    <div class="card-body p-1 d-flex flex-column justify-content-center text-break">
+      
+      <div class="d-flex align-items-center mb-1 w-100">      
+        <i class="fa-solid fa-circle-user text-primary me-2 flex-shrink-0"></i>
+        <h6 class="card-title fw-bold text-dark mb-0 text-truncate">${project.name}</h6>
       </div>
-    </div>`;
+
+      <p class="card-text text-muted small mb-0">${project.description}</p>
+    </div>
+  </div>
+</div>`;
   }
   container.innerHTML = projectsHtml;
 }
@@ -52,13 +55,3 @@ form.addEventListener("submit", function (event) {
   projects.push(newProject);
   renderProjects();
 });
-
-// untuk navbar
-function myFunction() {
-  var x = document.getElementById("myTopnav");
-  if (x.className === "topnav") {
-    x.className += " responsive";
-  } else {
-    x.className = "topnav";
-  }
-}
